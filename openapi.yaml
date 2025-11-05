@@ -1,0 +1,60 @@
+openapi: 3.0.1
+info:
+  title: Calendario De Cicco API
+  description: Accesso al calendario Google dell'avvocato De Cicco.
+  version: '1.0.0'
+servers:
+  - url: https://www.googleapis.com
+paths:
+  /calendar/v3/calendars/avv.raffaeledecicco@gmail.com/events:
+    get:
+      operationId: getEvents
+      summary: Recupera eventi futuri dal calendario
+      parameters:
+        - name: timeMin
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: timeMax
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: singleEvents
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: orderBy
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [startTime]
+      responses:
+        '200':
+          description: Elenco eventi
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        summary:
+                          type: string
+                        start:
+                          type: object
+                          properties:
+                            dateTime:
+                              type: string
+                        location:
+                          type: string
+                        description:
+                          type: string

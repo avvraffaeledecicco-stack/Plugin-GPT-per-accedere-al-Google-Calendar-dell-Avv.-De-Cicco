@@ -1,0 +1,22 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "calendar_piscione",
+  "name_for_human": "Calendario Avv. De Cicco",
+  "description_for_model": "Accedi e leggi gli eventi del calendario dell'avvocato De Cicco via Google Calendar API.",
+  "description_for_human": "Plugin personale per leggere gli eventi settimanali del calendario Gmail collegato.",
+  "auth": {
+    "type": "oauth",
+    "client_url": "https://yourdomain/oauth/login",
+    "scope": "https://www.googleapis.com/auth/calendar.readonly",
+    "authorization_url": "https://accounts.google.com/o/oauth2/auth",
+    "authorization_content_type": "application/x-www-form-urlencoded",
+    "token_url": "https://oauth2.googleapis.com/token"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://yourdomain/openapi.yaml"
+  },
+  "logo_url": "https://yourdomain/logo.png",
+  "contact_email": "avv.raffaeledecicco@gmail.com",
+  "legal_info_url": "https://yourdomain/legal.html"
+}
